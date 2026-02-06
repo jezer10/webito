@@ -102,8 +102,8 @@
         </div>
         
         <div class="buttons">
-            <a href="${pageContext.request.contextPath}/login" class="btn btn-primary">Iniciar Sesión</a>
-            <a href="${pageContext.request.contextPath}/register" class="btn btn-secondary">Registrarse</a>
+            <a href="${pageContext.request.contextPath}/views/login.jsp" class="btn btn-primary">Iniciar Sesión</a>
+            <a href="${pageContext.request.contextPath}/registar" class="btn btn-secondary">Registrarse</a>
         </div>
     </div>
 </body>
