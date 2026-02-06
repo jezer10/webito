@@ -1,0 +1,33 @@
+# Maven
+target/
+.m2/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+
+# Build
+build/
+dist/
+
+# IDE settings
+.project
+.classpath
+.settings/
+
+# Node modules (if used)
+node_modules/
+
+# Environment
+.env
+.env.local
