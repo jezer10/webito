@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.time.LocalDate;
 
-@WebServlet(name = "RegistrarServlet", urlPatterns = {"/registar"})
+@WebServlet(name = "RegistrarServlet", urlPatterns = {"/registar", "/register"})
 public class RegistrarServlet extends HttpServlet {
     private EstudianteService service = new EstudianteService();
 
