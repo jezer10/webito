@@ -1,11 +1,6 @@
--- Stored Procedures para la base de datos colegioBD
--- Procedimientos almacenados para CRUD de Estudiantes
-
 USE colegiobd;
+SET NAMES utf8mb4;
 
--- ===== PROCEDIMIENTOS ALMACENADOS PARA CRUD DE ESTUDIANTE =====
-
--- 1. Procedimiento para registrar un nuevo estudiante
 DELIMITER $$
 CREATE PROCEDURE sp_registrar_estudiante(
     IN p_dni VARCHAR(8),
@@ -22,20 +17,17 @@ CREATE PROCEDURE sp_registrar_estudiante(
 BEGIN
     DECLARE id_persona_new INT;
     
-    -- Insertar nueva persona
     INSERT INTO persona (dni, nombres, apellidos, fecha_nacimiento, sexo, direccion, telefono, correo, estado)
     VALUES (p_dni, p_nombres, p_apellidos, p_fecha_nacimiento, p_sexo, p_direccion, p_telefono, p_correo, 'ACTIVO');
     
-    -- Obtener el ID de la persona recién insertada
     SET id_persona_new = LAST_INSERT_ID();
     
-    -- Insertar el estudiante
     INSERT INTO estudiante (id_persona, id_pais, codigo_estudiante, estado)
     VALUES (id_persona_new, p_id_pais, p_codigo_estudiante, 'ACTIVO');
 END$$
 DELIMITER ;
 
--- 2. Procedimiento para listar todos los estudiantes activos
+-- Procedimiento para listar todos los estudiantes activos
 DELIMITER $$
 CREATE PROCEDURE sp_listar_estudiantes()
 BEGIN
@@ -60,7 +52,7 @@ BEGIN
 END$$
 DELIMITER ;
 
--- 3. Procedimiento para obtener un estudiante por ID
+-- Procedimiento para obtener un estudiante por ID
 DELIMITER $$
 CREATE PROCEDURE sp_obtener_estudiante(
     IN p_id_estudiante INT
@@ -88,7 +80,7 @@ BEGIN
 END$$
 DELIMITER ;
 
--- 4. Procedimiento para actualizar un estudiante
+-- Procedimiento para actualizar un estudiante
 DELIMITER $$
 CREATE PROCEDURE sp_actualizar_estudiante(
     IN p_id_estudiante INT,
@@ -106,10 +98,8 @@ CREATE PROCEDURE sp_actualizar_estudiante(
 BEGIN
     DECLARE id_persona INT;
     
-    -- Obtener el ID de la persona asociada al estudiante
     SELECT id_persona INTO id_persona FROM estudiante WHERE id_estudiante = p_id_estudiante;
     
-    -- Actualizar datos de la persona
     UPDATE persona SET
         dni = p_dni,
         nombres = p_nombres,
@@ -121,7 +111,6 @@ BEGIN
         correo = p_correo
     WHERE id_persona = id_persona;
     
-    -- Actualizar datos del estudiante
     UPDATE estudiante SET
         id_pais = p_id_pais,
         codigo_estudiante = p_codigo_estudiante
@@ -129,16 +118,14 @@ BEGIN
 END$$
 DELIMITER ;
 
--- 5. Procedimiento para eliminar lógicamente un estudiante
+-- Procedimiento para eliminar lógicamente un estudiante
 DELIMITER $$
 CREATE PROCEDURE sp_eliminar_estudiante(
     IN p_id_estudiante INT
 )
 BEGIN
-    -- Cambiar estado del estudiante a INACTIVO
     UPDATE estudiante SET estado = 'INACTIVO' WHERE id_estudiante = p_id_estudiante;
     
-    -- Cambiar estado de la persona asociada a INACTIVO
     UPDATE persona SET estado = 'INACTIVO' 
     WHERE id_persona = (SELECT id_persona FROM estudiante WHERE id_estudiante = p_id_estudiante);
 END$$
